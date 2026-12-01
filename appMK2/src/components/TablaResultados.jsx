@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
 import { RESULTADOS_GP_MEXICO } from '../data/gpMexico';
+import ModalPiloto from './ModalPiloto';
 import './TablaResultados.css';
 
-export default function TablaResultados() {
+export default function TablaResultados({ esOscuro }) {
   const [ordenarPor, setOrdenarPor] = useState('posicionFinal');
+  const [pilotoSeleccionado, setPilotoSeleccionado] = useState(null);
 
   const pilotosOrdenados = [...RESULTADOS_GP_MEXICO].sort((a, b) => {
     if (ordenarPor === 'posicionFinal') {
@@ -19,7 +21,7 @@ export default function TablaResultados() {
   return (
     <div className="f1-tracker-container">
       <h2>Gran Premio de México - Parrilla Completa</h2>
-      
+
       <div className="f1-controls">
         <button onClick={() => setOrdenarPor('posicionFinal')}>Posición Final</button>
         <button onClick={() => setOrdenarPor('posicionSalida')}>Parrilla de Salida</button>
@@ -39,16 +41,22 @@ export default function TablaResultados() {
         </thead>
         <tbody>
           {pilotosOrdenados.map((piloto) => {
-            // Si tiene posición calculamos el cambio, si es DNF lo dejamos en 0 o '-')
             const cambio = piloto.posicionFinal !== null ? piloto.posicionSalida - piloto.posicionFinal : 0;
-            
+
             return (
               <tr key={piloto.codigo} className="f1-row">
                 <td className="posicion-final">
                   {piloto.posicionFinal !== null ? `P${piloto.posicionFinal}` : <span className="dnf-badge">DNF ❌</span>}
                 </td>
                 <td className="piloto-info">
-                  <strong>{piloto.piloto}</strong> <span className="codigo">({piloto.codigo})</span>
+                  <button
+                    type="button"
+                    className="piloto-btn"
+                    onClick={() => setPilotoSeleccionado(piloto)}
+                  >
+                    <strong>{piloto.piloto}</strong>
+                  </button>{' '}
+                  <span className="codigo">({piloto.codigo})</span>
                 </td>
                 <td>{piloto.escuderia}</td>
                 <td>P{piloto.posicionSalida}</td>
@@ -69,6 +77,13 @@ export default function TablaResultados() {
           })}
         </tbody>
       </table>
+
+      <ModalPiloto
+        codigoPiloto={pilotoSeleccionado?.codigo || null}
+        pilotoFallback={pilotoSeleccionado}
+        esOscuro={esOscuro}
+        onCerrar={() => setPilotoSeleccionado(null)}
+      />
     </div>
   );
 }

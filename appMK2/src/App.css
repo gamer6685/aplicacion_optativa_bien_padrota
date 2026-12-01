@@ -246,3 +246,90 @@
   transform: scale(1.05);
   box-shadow: 0 6px 16px rgba(225, 6, 0, 0.5);
 }
+
+/* Inicia CSS de tarjetas modales */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1000;
+}
+
+.modal-tarjeta {
+  position: relative;
+  width: 100%;
+  max-width: 520px; /* un poco más ancho para que quepan los 3 cómodos */
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+}
+
+.tarjeta-oscura {
+  background: #181a20;
+  color: #f5f7fa;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tarjeta-clara {
+  background: #ffffff;
+  color: #181a20;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-foto {
+  width: 76px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.modal-descripcion {
+  line-height: 1.5;
+  margin-bottom: 1.25rem;
+}
+
+.modal-enlaces {
+  display: flex;
+  flex-wrap: nowrap; /* evita que bajen a otra fila */
+  justify-content: center;
+  align-items: center; /* misma altura vertical */
+  gap: 0.55rem;
+}
+
+.modal-enlaces a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  white-space: nowrap; /* evita que el texto de un botón se parta en dos líneas */
+  text-decoration: none;
+  padding: 0.45rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: #e10600;
+  color: #fff;
+}
